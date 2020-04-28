@@ -1,0 +1,24 @@
+#!/bin/bash
+# TODO: add a css file with better fonts
+
+set -o errexit
+
+function draw_sixel() {
+  local md_input
+  local tmpdir
+  local output_html
+  local output_png
+
+  md_input="${1}"
+  tmpdir=$(mktemp -d --tmpdir)
+  output_html="${tmpdir}"/output.html
+  output_png="${tmpdir}"/output.png
+
+  pandoc --extract-media "${tmpdir}" --metadata title="$(basename "${md_input}" .md)" -f gfm -t html5 -s --toc -o "${output_html}" "${md_input}"
+  wkhtmltoimage --minimum-font-size 20 "${output_html}" "${output_png}" 2>/dev/null
+  img2sixel -h 100% -w 100% "${output_png}"
+  rm -r "${tmpdir}"
+}
+
+md_input="${1}"
+draw_sixel "$(readlink -f "${md_input}")"
