@@ -1,1 +1,2 @@
-xss-lock -- i3lock -n
+#!/bin/bash
+xset s activate
