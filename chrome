@@ -1,2 +1,62 @@
 #!/bin/bash
-exec google-chrome-stable  --force-device-scale-factor=1.2 $@
+
+set -o pipefail
+set -o nounset
+set -o errexit
+shopt -s lastpipe
+
+usage() {
+	echo "usage: $0"
+	echo "  -h this message"
+	echo "  -p personal profile"
+	echo "  -w work profile"
+}
+
+while getopts ":bhpw" opt; do
+	case "${opt}" in
+	p)
+		PROFILE='personal'
+		;;
+	w)
+		PROFILE='wikipedia'
+		;;
+	h)
+		usage
+		exit
+		;;
+	\?)
+		usage 1>&2
+		exit 1
+		;;
+	:)
+		echo "Option -$OPTARG requires an argument" >&2
+		exit 1
+		;;
+	esac
+done
+shift "$((OPTIND - 1))"
+
+if [[ ! -v 'PROFILE' ]]; then
+	usage
+	exit 1
+fi
+
+xdpyinfo | grep 'resolution:' | read -r _ dpi _
+
+if [[ $dpi == '96x96' ]]; then
+	scale_factor='1.2'
+else
+	scale_factor='1.7'
+fi
+
+if [[ $PROFILE == 'personal' ]]; then
+	cprofile='Default'
+elif [[ $PROFILE == 'wikipedia' ]]; then
+	cprofile='Profile 1'
+else
+	cprofile=$PROFILE
+fi
+
+exec google-chrome-stable \
+	--force-device-scale-factor="${scale_factor}" \
+	--profile-directory="${cprofile}" "${@}"
