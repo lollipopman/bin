@@ -1,24 +1,34 @@
 #!/bin/bash
-echo
-echo Table for 16-color terminal escape sequences.
-echo Replace ESC with \\033 in bash.
-echo
-echo "Background | Foreground colors"
-echo "---------------------------------------------------------------------"
-for((bg=40;bg<=47;bg++)); do
-   for((bold=0;bold<=1;bold++)) do
-      echo -en "\033[0m"" ESC[${bg}m   | "
-      for((fg=30;fg<=37;fg++)); do
-         if [ $bold == "0" ]; then
-            echo -en "\033[${bg}m\033[${fg}m [${fg}m  "
-         else
-            echo -en "\033[${bg}m\033[1;${fg}m [1;${fg}m"
-         fi
-      done
-      echo -e "\033[0m"
-   done
-   echo "--------------------------------------------------------------------- "
-done
+cat <<'EOF'
 
-echo
-echo
+    Table for 16-color terminal escape sequences.
+    Replace ESC with \033 in bash.
+
+Background | Foreground colors
+EOF
+printf -- '---------------------------------------------------------------------\n'
+
+for ((bg = 40; bg <= 47; bg++)); do
+	for ((bold = 0; bold <= 1; bold++)); do
+		printf '\033[0m ESC[%sm   | ' "$bg"
+		for ((fg = 30; fg <= 37; fg++)); do
+			if [ $bold == "0" ]; then
+				printf '\033[%sm\033[%sm [%sm  ' "$bg" "$fg" "$fg"
+			else
+				printf '\033[%sm\033[1;%sm [1;%sm' "$bg" "$fg" "$fg"
+			fi
+		done
+		printf '\033[0m\n'
+	done
+	printf -- '---------------------------------------------------------------------\n'
+done
+printf '\n'
+cat <<'EOF'
+
+	List of 16 colors, 8-15 are the bright colors, but are effectively disabled
+    when using xterm's bright is bold setting.
+
+EOF
+for ((bg = 40; bg <= 47; bg++)); do
+	printf ' Color #%i & %2i: \e[%sm    \e[0m\n' $((bg - 40)) $((bg - 40 + 8)) "$bg"
+done

@@ -1,2 +1,2 @@
 #!/bin/bash
-xrandr --output HDMI2 --preferred --below eDP1
+xrandr --output HDMI-1-0 --preferred --above eDP-1

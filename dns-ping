@@ -1,0 +1,14 @@
+#!/bin/bash
+
+set -o nounset
+set -o errexit
+
+export TIMEFORMAT='%Rs'
+while true; do
+	if out=$({ time dig @"$1" +retry=0 +timeout=1 +short asdf.com; } 2>&1); then
+		printf 'Success: %s\n' "$(paste -s <<<"$out")"
+	else
+		printf 'Error:   %s\n' "$(paste -s <<<"$out")"
+	fi
+	sleep .1
+done

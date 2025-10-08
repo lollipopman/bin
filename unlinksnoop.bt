@@ -1,0 +1,59 @@
+#!/usr/bin/env bpftrace
+/*
+ * opensnoop	Trace open() syscalls.
+ *		For Linux, uses bpftrace and eBPF.
+ *
+ * Also a basic example of bpftrace.
+ *
+ * USAGE: opensnoop.bt
+ *
+ * This is a bpftrace version of the bcc tool of the same name.
+ *
+ * Copyright 2018 Netflix, Inc.
+ * Licensed under the Apache License, Version 2.0 (the "License")
+ *
+ * 08-Sep-2018	Brendan Gregg	Created this.
+ */
+
+// BEGIN
+// {
+// 	printf("Tracing open syscalls... Hit Ctrl-C to end.\n");
+// 	printf("%-6s %-16s %4s %3s %s\n", "PID", "COMM", "FD", "ERR", "PATH");
+// }
+//
+// tracepoint:syscalls:sys_enter_open,
+// tracepoint:syscalls:sys_enter_openat
+// {
+// 	@filename[tid] = args.filename;
+// }
+//
+// tracepoint:syscalls:sys_exit_open,
+// tracepoint:syscalls:sys_exit_openat
+// /@filename[tid]/
+// {
+// 	$ret = args.ret;
+// 	$fd = $ret >= 0 ? $ret : -1;
+// 	$errno = $ret >= 0 ? 0 : - $ret;
+//
+// 	printf("%-6d %-16s %4d %3d %s\n", pid, comm, $fd, $errno,
+// 	    str(@filename[tid]));
+// 	delete(@filename[tid]);
+// }
+//
+// END
+// {
+// 	clear(@filename);
+// }
+//
+kprobe:vfs_unlink
+{
+$nameuid = ((struct user_namespace *)arg0)->ucounts->uid.val;
+$namegid = 0;
+$fsuid = ((struct inode *)arg1)->i_uid.val;
+$fsgid = ((struct inode *)arg1)->i_gid.val;
+$dfsuid = ((struct dentry *)arg2)->d_inode->i_uid.val;
+$name = str(((struct dentry *)arg2)->d_name.name);
+$deuid = ((struct inode *)*arg3)->i_uid.val;
+printf("uid=%d comm=%s pid=%d nameuid=%u namegid=%u fsuid=%d fsgid=%u dfsuid=%u deuid=%u name=%s \n",uid,comm,pid,$nameuid,$namegid,$fsuid,$fsgid,$dfsuid,$deuid,$name)
+}
+

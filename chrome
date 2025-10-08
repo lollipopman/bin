@@ -12,7 +12,7 @@ usage() {
 	echo "  -w work profile"
 }
 
-while getopts ":bhpw" opt; do
+while getopts ":hpw" opt; do
 	case "${opt}" in
 	p)
 		PROFILE='personal'
@@ -41,14 +41,6 @@ if [[ ! -v 'PROFILE' ]]; then
 	exit 1
 fi
 
-xdpyinfo | grep 'resolution:' | read -r _ dpi _
-
-if [[ $dpi == '96x96' ]]; then
-	scale_factor='1.2'
-else
-	scale_factor='1.7'
-fi
-
 if [[ $PROFILE == 'personal' ]]; then
 	cprofile='Default'
 elif [[ $PROFILE == 'wikipedia' ]]; then
@@ -58,5 +50,4 @@ else
 fi
 
 exec google-chrome-stable \
-	--force-device-scale-factor="${scale_factor}" \
 	--profile-directory="${cprofile}" "${@}"

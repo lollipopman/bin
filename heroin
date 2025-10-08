@@ -3,9 +3,9 @@
 set -o errexit
 set -o nounset
 
-sudo apt-get autoremove --purge
-sudo apt-get update
-sudo apt-get upgrade --with-new-pkgs
-echo
-echo "  Heroin is so Passe!"
-echo
+sudo apt autoremove --show-progress --purge
+sudo apt update
+sudo apt upgrade --show-progress --with-new-pkgs
+
+printf '\n\tI never thought you'"'"'d be a junkie,\n'
+printf '\tbecause heroin is so passe!\n\n'

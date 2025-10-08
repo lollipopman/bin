@@ -1,0 +1,23 @@
+#!/bin/bash
+
+set -o errexit
+
+src_dirs=(
+	src
+	music
+	plan
+	notes
+	books
+	pdocs
+	audio
+	pimages
+	docs
+	hacks
+	recipes
+	images
+)
+
+cd ~/
+backup_dir='/media/sda1/backup-2025-02/'
+mkdir "$backup_dir"
+rsync -a --info=progress2 "${src_dirs[@]}" "$backup_dir"

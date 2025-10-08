@@ -1,7 +1,35 @@
 #!/bin/bash
-diary_file="${HOME}/pdoc/thoughts/$(date +%Y%m%d).mdwn"
-if [ ! -e "$diary_file" ]; then
-   today=$(date "+%A %B %d, %Y")
-   echo "# ${today}" > $diary_file
+
+set -o errexit
+
+printf -v DIR '%s/notes/daily' "${HOME}"
+
+last_workday() {
+  day_of_week=$(date +%w --date="today")
+
+  case "${day_of_week}" in
+  '0')
+    look_back=2
+    ;;
+  '1')
+    look_back=3
+    ;;
+  *)
+    look_back=1
+    ;;
+  esac
+  date -d "${look_back} day ago" +'%Y-%m-%d'
+}
+
+pushd "${DIR}" >/dev/null
+
+printf -v today '%s.md' "$(date +%Y-%m-%d)"
+printf -v prior_entry '%s.md' "$(last_workday)"
+
+if [[ -e "${prior_entry}" ]]; then
+  vim - +"file ${today}" <"${prior_entry}"
+else
+  vi "${today}"
 fi
-vi $diary_file
+
+popd

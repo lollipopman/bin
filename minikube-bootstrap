@@ -1,0 +1,18 @@
+#!/bin/bash
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+# make sure we have sudo
+sudo -v
+minikube start \
+	--cpus=max \
+	--memory=10g \
+	--driver=podman \
+	--container-runtime=cri-o \
+	--dns-domain='k8s.lan'
+minikube addons enable ingress-dns
+# Forward *.k8s.lan DNS queries to our Kubernetes in cluster DNS service.
+sudo resolvectl dns cni-podman1 "$(minikube ip)"
+sudo resolvectl domain cni-podman1 '~k8s.lan'

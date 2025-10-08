@@ -1,8 +1,4 @@
 #!/bin/bash
 pkill -f yeahconsole
-#screen_size=$(xdpyinfo | grep dimensions | cut -d ' ' -f 7)
-#width=$(echo $screen_size| sed 's/x.*$//')
-#height=$(echo $screen_size| sed 's/^.*x//')
-#xoffset=$((($width-1000)/2))
-#echo "yeahconsole*xOffset: $xoffset" | xrdb -override
-exec nohup yeahconsole > /dev/null 2>&1 &
+xterm -e ~/bin/yeahconsole-set-line-height
+exec nohup yeahconsole -e tmux new-session -A -s YEAH > /dev/null 2>&1 &

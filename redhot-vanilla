@@ -1,0 +1,6 @@
+#!/bin/bash
+
+set -o errexit
+
+cd ~/quickemu
+exec quickemu --status-quo --vm debian-12.2.0-netinst-vanilla.conf

@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# kill all containers
+for container in $(podman ps -q); do
+	podman kill "${container}"
+done

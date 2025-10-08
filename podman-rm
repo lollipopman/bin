@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# Delete all containers
+for container in $(podman ps -a -q); do
+	podman rm "${container}"
+done
+
+# Delete all images
+podman rmi --all --force

@@ -1,0 +1,3 @@
+#!/bin/bash
+
+exec podman run --rm -it -v ~/src/wmf/puppet:/mnt puppet-ci bundle exec "$@"

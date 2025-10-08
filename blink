@@ -1,7 +1,16 @@
 #!/bin/bash
-
 while true; do
-   echo -e 'BLINK!' | osd_cat -f "-bitstream-*-*-r-*-*-*-1600-*-*-*-*-*-*" \
-      --pos=middle --align=CENTER --offset=-400 --delay=1 --color=red --shadow=4
-   sleep 300
-done &
+	IFS=' x' read -r scr_width scr_height _ <<<"$(xrandr | grep '\*')"
+	# HACK: Subtract approximate string length to center
+	center_x=$((scr_width / 2 - 350))
+	center_y=$((scr_height / 2))
+	printf 'BLINK!' |
+		aosd_cat \
+			--font 'Quicksand 256' \
+			--x-offset "$center_x" \
+			--y-offset "-$center_y" \
+			--shadow-color black \
+			--fore-color cyan \
+			--shadow-offset 8
+	sleep 5m
+done

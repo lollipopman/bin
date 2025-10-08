@@ -1,0 +1,2 @@
+#!/bin/bash
+exec montage "$1" -background white -fill black -colors 16 gif:- | convert - sixel:

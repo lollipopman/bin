@@ -1,0 +1,6 @@
+#!/bin/bash
+
+set -o errexit
+
+cd ~/quickemu
+exec quickemu --vm macos-ventura.conf
