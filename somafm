@@ -1,0 +1,4 @@
+#!/bin/bash
+somafm_station="${0##*/}"
+pkill -x vlc
+exec nohup vlc --qt-start-minimized http://ice{1..4}.somafm.com/"${somafm_station}"-128-mp3 >/dev/null 2>&1 &

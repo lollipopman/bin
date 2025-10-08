@@ -1,0 +1,42 @@
+#!/bin/bash
+
+set -o nounset
+set -o errexit
+set -o pipefail
+shopt -s lastpipe
+shopt -s inherit_errexit
+
+declare -A keys_and_socks=(
+	["${HOME}/.ssh/id_wmf_prod"]=/run/user/$UID/ssh-wmf-prod.socket
+	["${HOME}/.ssh/id_wmf_cloud"]=/run/user/$UID/ssh-wmf-cloud.socket
+	["${HOME}/.ssh/id_rsa"]=$SSH_AUTH_SOCK
+	["${HOME}/.ssh/id_rsa_git"]=$SSH_AUTH_SOCK
+	["${HOME}/.ssh/id_rsa_personal"]=$SSH_AUTH_SOCK
+)
+
+function ssh_key_loaded() {
+	local key=$1
+	local sock=$2
+
+	ssh-keygen -lf "${key}" | read -r _ fkey _
+	ssh-keygen -lf "${key}" | read -r _ fkey _
+	if SSH_AUTH_SOCK=$sock ssh-add -l |grep -q "${fkey}"; then
+		printf 'true\n'
+		return 0
+	else
+		printf 'false\n'
+		return 0
+	fi
+}
+
+for key in "${!keys_and_socks[@]}"; do
+	sock="${keys_and_socks[$key]}"
+	if loaded=$(ssh_key_loaded "${key}" "${sock}"); then
+		if [[ "${loaded}" == 'false' ]]; then
+			SSH_AUTH_SOCK=$sock ssh-add "${key}"
+			printf 'Key: %s, loaded\n' "${key}"
+		else
+			printf 'Key: %s, already loaded\n' "${key}"
+		fi
+	fi
+done
