@@ -3,21 +3,22 @@
 set -o errexit
 
 src_dirs=(
-	src
-	music
-	plan
-	notes
-	books
-	pdocs
 	audio
-	pimages
+	bin
+	books
 	docs
 	hacks
-	recipes
 	images
+	music
+	notes
+	pdocs
+	pimages
+	plan
+	recipes
+	src
 )
 
 cd ~/
-backup_dir='/media/sda1/backup-2025-02/'
+backup_dir='/media/sda1/backup-2026-11/'
 mkdir "$backup_dir"
 rsync -a --info=progress2 "${src_dirs[@]}" "$backup_dir"

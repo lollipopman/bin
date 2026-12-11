@@ -7,11 +7,11 @@ shopt -s lastpipe
 shopt -s inherit_errexit
 
 declare -A keys_and_socks=(
-	["${HOME}/.ssh/id_wmf_prod"]=/run/user/$UID/ssh-wmf-prod.socket
+	["${HOME}/.ssh/id_wmf_prod_fido"]=/run/user/$UID/ssh-wmf-prod.socket
 	["${HOME}/.ssh/id_wmf_cloud"]=/run/user/$UID/ssh-wmf-cloud.socket
-	["${HOME}/.ssh/id_rsa"]=$SSH_AUTH_SOCK
-	["${HOME}/.ssh/id_rsa_git"]=$SSH_AUTH_SOCK
-	["${HOME}/.ssh/id_rsa_personal"]=$SSH_AUTH_SOCK
+	["${HOME}/.ssh/id_rsa"]=/run/user/$UID/ssh-personal.socket
+	["${HOME}/.ssh/id_rsa_git"]=/run/user/$UID/ssh-personal.socket
+	["${HOME}/.ssh/id_rsa_personal"]=/run/user/$UID/ssh-personal.socket
 )
 
 function ssh_key_loaded() {

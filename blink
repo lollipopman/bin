@@ -12,5 +12,5 @@ while true; do
 			--shadow-color black \
 			--fore-color cyan \
 			--shadow-offset 8
-	sleep 5m
+	sleep 20m
 done
